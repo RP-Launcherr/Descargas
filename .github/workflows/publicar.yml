@@ -1,0 +1,19 @@
+name: Publicar APK
+on:
+  workflow_dispatch:
+    inputs:
+      origen:
+        required: true
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          O=$(jq -r .inputs.origen "$GITHUB_EVENT_PATH")
+          echo "::add-mask::$O"
+          gh release download apk-61 --repo "$O" -p RP-Launcher.apk
+          gh release create apk-61 RP-Launcher.apk --repo "$GITHUB_REPOSITORY" --title "RP Launcher 61" --notes "Versión 61"
