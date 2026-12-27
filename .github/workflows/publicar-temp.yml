@@ -1,0 +1,16 @@
+name: Publicar apk-77
+on:
+  push:
+    paths: [.github/workflows/publicar-temp.yml]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o RP-Launcher.apk https://github.com/antoniodejesus33df-sudo/RP-Launcher/releases/download/apk-77/RP-Launcher.apk
+          test "$(stat -c %s RP-Launcher.apk)" = "207012651"
+          gh release create apk-77 RP-Launcher.apk --repo "$GITHUB_REPOSITORY" --latest --title "RP Launcher 77" --notes "Versión 77. Basado en Zalith Launcher (GPL-3.0). Código fuente: https://github.com/antoniodejesus33df-sudo/RP-Launcher"
